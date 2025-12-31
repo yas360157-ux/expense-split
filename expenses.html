@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فرم هزینه‌ها</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <!-- Chart.js (برای نمودار گزارش) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="bg-[#ffd79b] dark:bg-gray-700 min-h-screen transition-colors duration-300">
+
+    <div class="p-5">
+        <button onclick="history.back()"
+            class="flex items-center gap-2 text-[#4567aa] dark:text-white hover:text-[#234577]">
+            <i class="fa fa-arrow-right"></i> برگشت
+        </button>
+    </div>
+
+    <div class="max-w-3xl mx-auto bg-[#7897c5] dark:bg-gray-800/50 backdrop-blur-xl rounded-2xl p-8 mt-8 shadow-lg">
+        <h1 id="groupTitle" class="text-2xl font-bold text-center mb-4 text-[#ffd79b]/70 dark:text-white">
+            گروه‌ها
+        </h1>
+
+        <div class="grid grid-cols-4 gap-2 text-sm text-center text-[#234577] font-semibold mb-2 pt-10">
+            <span>نام</span>
+            <span>پرداخت‌کننده</span>
+            <span>هزینه کرده</span>
+            <span>وضعیت</span>
+        </div>
+
+        <div id="membersList" class="space-y-3 mb-4"></div>
+
+        <!-- فرم هزینه -->
+        <div id="expenseForm" class="hidden flex flex-col gap-2 bg-white/70 dark:bg-gray-700 p-4 rounded shadow">
+            <h2 id="payerName" class="font-bold text-lg mb-2"></h2>
+
+            <div class="flex gap-2 items-center">
+                <label class="flex-1">مبلغ:</label>
+                <input type="number" id="amountInput" class="p-1 rounded w-1/2">
+                <span class="text-sm">ریال</span>
+            </div>
+
+            <p id="tomanPreview" class="text-sm text-gray-700 mt-1">
+                معادل: ۰ تومان
+            </p>
+
+            <div class="flex gap-2 items-center mt-2">
+                <label class="flex-1">تاریخ:</label>
+                <input type="date" id="expenseDate" class="p-1 rounded w-1/2">
+            </div>
+
+            <div class="flex gap-4 mt-2">
+                <label><input type="radio" name="splitType" value="equal" checked> تقسیم مساوی</label>
+                <label><input type="radio" name="splitType" value="custom"> تقسیم غیر مساوی</label>
+            </div>
+
+            <div id="customSplitForm" class="hidden flex flex-col gap-1 mt-2"></div>
+
+            <button id="saveExpenseBtn" class="mt-2 px-4 py-2 bg-[#4567aa] text-white rounded hover:bg-[#234577]">
+                ثبت هزینه
+            </button>
+        </div>
+
+        <div class="flex gap-4 mt-6">
+            <button id="calcBtn" class="px-6 py-2 bg-[#4567aa] text-white rounded hover:bg-[#234577]">
+                محاسبه دنگ
+            </button>
+
+            <button id="settleBtn" class="px-6 py-2 bg-red-500 text-white rounded hover:bg-red-600">
+                تسویه حساب
+            </button>
+
+            <button id="reportBtn" class="px-6 py-2 bg-green-600 text-white rounded hover:bg-green-700">
+                گزارش کلی
+            </button>
+        </div>
+    </div>
+
+    <!-- گزارش کلی -->
+    <div id="reportModal"
+        class="hidden fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-50">
+
+        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 w-full max-w-lg shadow-lg">
+            <h2 class="text-xl font-bold mb-4 text-center">
+                گزارش کلی هزینه‌ها
+            </h2>
+
+            <div class="flex gap-2 mb-3">
+                <button id="filterAll" class="px-3 py-1 rounded bg-[#4567aa] text-white text-sm">
+                    همه
+                </button>
+
+                <button id="filterToday" class="px-3 py-1 rounded bg-gray-300 text-sm">
+                    امروز
+                </button>
+            </div>
+
+            <div id="reportContent" class="space-y-3 text-sm max-h-64 overflow-y-auto mb-4">
+            </div>
+
+            <!-- نمودار -->
+            <div class="bg-gray-100 dark:bg-gray-700 p-3 rounded">
+                <canvas id="timeChart" height="120"></canvas>
+            </div>
+
+            <button onclick="closeReport()" class="mt-4 w-full bg-gray-500 text-white py-2 rounded hover:bg-gray-600">
+                بستن
+            </button>
+        </div>
+    </div>
+
+    <!-- مودال محاسبه دنگ -->
+    <div id="resultModal"
+        class="hidden fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-50">
+        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 w-full max-w-md shadow-lg">
+            <h2 class="text-xl font-bold mb-4 text-center">محاسبه دنگ</h2>
+            <div id="resultContent" class="space-y-2 text-sm"></div>
+            <button onclick="closeModal()" class="mt-4 w-full bg-red-500 text-white py-2 rounded hover:bg-red-600">
+                بستن
+            </button>
+        </div>
+    </div>
+
+    <!-- JS -->
+    <script src="expenses.js"></script>
+</body>
+
+</html>

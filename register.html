@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="register.css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" />
+    <title>ثبت‌نام</title>
+</head>
+
+<body class="box-border">
+    <main>
+        <section class="flex h-screen md:justify-between justify-center">
+            <div class="md:block md:content-center hidden">
+                <img src="image/14.jpg" alt="" />
+            </div>
+
+            <div class="md:w-1/2 font-bold content-center">
+                <h1 class="text-center uppercase text-3xl my-3 text-[#7897c5]">
+                    ایجاد حساب کاربری
+                </h1>
+
+                <div class="flex flex-col justify-between bg-[#ffd79b] p-10 mx-24 rounded-3xl items-stretch text-right">
+
+                    <input id="firstName" class="rounded-2xl px-6 py-2 mb-2 shadow-lg" type="text"
+                        placeholder="&#xf007; نام" style="font-family: Arial, FontAwesome" />
+
+                    <input id="lastName" class="rounded-2xl px-6 py-2 mb-2 shadow-lg" type="text"
+                        placeholder="&#xf007; نام خانوادگی" style="font-family: Arial, FontAwesome" />
+
+
+                    <input id="email" class="rounded-2xl px-6 py-2 mb-2 shadow-lg" type="email"
+                        placeholder="&#xf0e0; ایمیل" style="font-family: Arial, FontAwesome" />
+
+                    <input id="text" class="rounded-2xl px-6 py-2 mb-2 shadow-lg" type="text"
+                        placeholder="&#xf007; نام کاربری" style="font-family: Arial, FontAwesome" />
+
+                    <span id="userMassage" class="hidden font-medium text-sm px-6 py-2 text-right">حداقل 6 کاراکتر وارد
+                        کنید</span>
+
+                    <input id="phone" class="rounded-2xl px-6 py-2 mb-2 shadow-lg text-right direction-rtl" type="tel"
+                        placeholder="&#xf095; شماره تلفن" style="font-family: Arial, FontAwesome" />
+
+
+                    <span id="phoneMassage" class="hidden font-medium text-sm px-6 py-2 text-right">حداقل 11 عدد وارد
+                        کنید</span>
+
+                    <input id="password" class="rounded-2xl px-6 py-2 mb-2 shadow-lg" type="password"
+                        placeholder="&#xf023; رمز عبور" style="font-family: Arial, FontAwesome" />
+
+                    <span id="passwordMassage" class="hidden font-medium text-sm px-6 py-2 text-right">حداقل 8 کاراکتر
+                        وارد کنید</span>
+
+                    <input id="checkPassword" class="rounded-2xl px-6 py-2 mb-2 shadow-lg" type="password"
+                        placeholder="&#xf023; تکرار رمز عبور" style="font-family: Arial, FontAwesome" />
+
+                    <span id="passwordCheckMassage" class="hidden font-medium text-sm px-6 py-2 text-right">رمز عبور
+                        مشابه نیست</span>
+
+                    <div class="font-medium text-sm m-5">
+                        <div class="flex justify-between">
+                            <span><input type="checkbox" /> مرا به خاطر بسپار</span>
+                            <span>من ربات نیستم <input type="radio" /></span>
+                        </div>
+
+                        <div class="flex justify-center m-8">
+                            <button id="createBtn"
+                                class="bg-[#7897c5] px-12 py-4 rounded-2xl text-xl capitalize shadow-2xl border-spacing-1">
+                                ایجاد حساب کاربری
+                            </button>
+                        </div>
+
+                        <span class="capitalize text-lg">
+                            حساب کاربری دارید؟
+                            <a href="login.html" class="text-[#7897c5]">ورود</a>
+                        </span>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <a href="index.html" class="fixed bottom-6 right-6 bg-[#7897c5] text-white p-4 rounded-full shadow-xl text-2xl">
+        <i class="fa fa-arrow-right"></i>
+    </a>
+
+
+    <script src="register.js"></script>
+</body>
+
+</html>

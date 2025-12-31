@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پروفایل کاربری</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" />
+</head>
+
+<body class="bg-[#ffd79b] min-h-screen p-6">
+
+    <!-- دکمه بازگشت -->
+    <a href="index.html"
+        class="fixed top-6 right-6 bg-[#1f4b8f] text-white p-3 rounded-full shadow-lg hover:bg-[#163766] transition">
+        <i class="fa fa-arrow-right text-lg"></i>
+    </a>
+
+    <h1 class="text-3xl font-extrabold text-center mb-10 text-white drop-shadow-lg">پروفایل کاربری</h1>
+
+    <!-- کارت اطلاعات کاربر -->
+    <div
+        class="bg-[#4567aa] rounded-3xl p-8 mb-8 shadow-xl flex md:flex-row flex-col items-center space-y-4 md:space-y-0 md:space-x-8 text-white">
+        <!-- آواتار فانتزی -->
+        <div
+            class="w-32 h-32 flex items-center justify-center bg-[#ff7f50] text-white text-4xl font-bold rounded-full mb-4 md:mb-0 shadow-lg">
+            <span id="avatarInitials">U</span>
+        </div>
+
+        <!-- اطلاعات کاربر -->
+        <div class="flex-1 grid grid-cols-2 gap-6 pr-8">
+            <div class="flex items-center space-x-2">
+                <i class="fa fa-user text-[#ffd79b] text-xl"></i>
+                <span class="font-semibold text-lg pr-2" id="username">نام کاربری</span>
+            </div>
+            <div class="flex items-center space-x-2">
+                <i class="fa fa-envelope text-[#ffd79b] text-xl"></i>
+                <span class="text-white pr-2" id="email">ایمیل: -</span>
+            </div>
+            <div class="flex items-center space-x-2">
+                <i class="fa fa-phone text-[#ffd79b] text-xl"></i>
+                <span class="text-white pr-2" id="phone">شماره تماس: -</span>
+            </div>
+            <div class="flex items-center space-x-2">
+                <i class="fa fa-id-badge text-[#ffd79b] text-xl"></i>
+                <span class="text-white pr-2" id="displayName">نام نمایشی: -</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- گروه‌ها -->
+    <div class="bg-[#7897c5] rounded-3xl p-6 mb-6 shadow-lg text-white">
+        <h2 class="font-bold mb-4 text-2xl">گروه‌های عضو</h2>
+        <ul id="userGroups" class="list-disc list-inside space-y-2"></ul>
+    </div>
+
+    <!-- فیلتر تاریخ -->
+    <div class="bg-[#4567aa] rounded-3xl p-6 mb-6 shadow-lg text-white flex gap-3 items-center">
+        <span class="font-bold text-lg">فیلتر زمان:</span>
+        <select id="filterSelect" class="p-2 rounded text-black">
+            <option value="all">همه</option>
+            <option value="today">امروز</option>
+            <option value="week">این هفته</option>
+            <option value="month">این ماه</option>
+        </select>
+        <span class="font-semibold text-white pr-4">مجموع کل: <span id="totalAmount">0</span> تومان</span>
+    </div>
+
+    <!-- هزینه‌ها -->
+    <div class="bg-[#4567aa] rounded-3xl p-6 mb-6 shadow-lg text-white">
+        <h2 class="font-bold mb-4 text-2xl">هزینه‌های انجام شده</h2>
+        <div class="overflow-x-auto">
+            <table class="w-full border text-center">
+                <thead class="bg-[#ffd79b] text-[#4567aa]">
+                    <tr>
+                        <th class="border p-3">دسته‌بندی</th>
+                        <th class="border p-3">زیر دسته</th>
+                        <th class="border p-3">گروه</th>
+                        <th class="border p-3">مبلغ سهم شما (تومان)</th>
+                        <th class="border p-3">تاریخ</th>
+                    </tr>
+                </thead>
+                <tbody id="expensesTable"></tbody>
+            </table>
+
+        </div>
+    </div>
+
+    <!-- نمودارها کنار هم -->
+    <div class="bg-[#7897c5] rounded-3xl p-6 mb-6 shadow-lg text-white flex flex-col md:flex-row gap-6">
+        <!-- نمودار سهم کاربر -->
+        <div class="flex-1">
+            <h2 class="font-bold mb-4 text-2xl">نمودار سهم شما در گروه‌ها</h2>
+            <canvas id="userChart" height="200"></canvas>
+        </div>
+
+        <!-- نمودار زمانی هزینه‌ها -->
+        <div class="flex-1">
+            <h2 class="font-bold mb-4 text-2xl">نمودار زمانی هزینه‌ها</h2>
+            <canvas id="timeChart" height="200"></canvas>
+        </div>
+    </div>
+
+
+    <!-- مودال اعضای گروه -->
+    <div id="groupModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-xl p-6 w-80 relative">
+            <button onclick="closeGroupModal()"
+                class="absolute top-3 right-3 text-red-500 font-bold text-xl">&times;</button>
+            <h3 id="groupModalTitle" class="font-bold text-lg mb-4 mt-8">اعضای گروه</h3>
+            <ul id="groupModalList" class="list-disc list-inside text-gray-700 space-y-1"></ul>
+        </div>
+    </div>
+
+
+
+
+
+    <script src="profile.js"></script>
+</body>
+
+</html>

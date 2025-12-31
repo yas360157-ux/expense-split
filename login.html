@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- اضافه کردن Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="login.css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" />
+    <title>ورود</title>
+</head>
+
+
+<body>
+    <main>
+        <section class="flex h-screen md:justify-between justify-center">
+            <div class="md:block md:content-center hidden">
+                <img src="image/14.jpg" alt="" />
+            </div>
+            <div class="md:w-1/2 font-bold content-center">
+                <h1 class="text-center uppercase text-3xl my-3 text-[#7897c5]">
+                    ورود
+                </h1>
+
+                <div class="flex flex-col justify-between bg-[#ffd79b] p-10 mx-32 rounded-3xl items-stretch">
+
+                    <span class="font-medium text-sm text-right">
+                        حساب کاربری ندارید؟
+                        <a href="register.html" class="text-[#7897c5]">ثبت‌نام کنید</a>
+                    </span>
+
+                    <input id="email" class="rounded-2xl px-6 py-2 mt-12 mb-2 shadow-lg" type="email"
+                        placeholder="&#xf0e0; ایمیل" style="font-family: Arial, FontAwesome" />
+                    <input id="password" class="rounded-2xl px-6 py-2 mb-2 shadow-lg" type="password"
+                        placeholder="&#xf023; رمز عبور" style="font-family: Arial, FontAwesome" />
+                    <span id="passwordMassage" class="hidden font-medium text-sm px-6 py-2">
+                        حداقل ۸ کاراکتر باشد
+                    </span>
+
+                    <a href="#" class="capitalize font-medium text-sm mb-5 text-right text-[#7897c5]">بازیابی رمز
+                        عبور</a>
+
+                    <div class="flex justify-between font-medium text-sm m-5">
+                        <span><input type="checkbox" /> مرا به خاطر بسپار</span>
+                    </div>
+
+                    <div class="flex justify-center m-2">
+                        <button id="loginBtn"
+                            class="bg-[#7897c5] px-12 py-4 rounded-2xl text-xl capitalize shadow-2xl border-spacing-1">
+                            ورود
+                        </button>
+                    </div>
+
+                    <div>
+                        <h1 class="text-center pt-6 pb-2 text-[rgba(86,10,10,0.74)]">----یا ادامه با----</h1>
+                        <div class="flex justify-evenly">
+                            <a href="#"><img src="image/R.png" alt="" width="50"></a>
+                            <a href="#"><img src="image/R 22.png" alt="" width="80"></a>
+                            <a href="#"><img src="image/yfl.png" alt="" width="50"></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="login.js"></script>
+</body>
+
+</html>
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="login.css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" />
+    <title>ورود</title>
+</head>
+
+<body>
+    <main>
+        <section class="flex h-screen md:justify-between justify-center">
+            <div class="md:block md:content-center hidden">
+                <img src="image/14.jpg" alt="" />
+            </div>
+            <div class="md:w-1/2 font-bold content-center">
+                <h1 class="text-center uppercase text-3xl my-3 text-[#7897c5]">
+                    ورود
+                </h1>
+                <div class="flex flex-col justify-between bg-[#ffd79b] p-10 mx-24 rounded-3xl items-stretch">
+                    <input id="email" class="rounded-2xl px-6 py-2 mb-2 shadow-lg" type="email"
+                        placeholder="&#xf0e0; ایمیل" style="font-family: Arial, FontAwesome" />
+                    <input id="password" class="rounded-2xl px-6 py-2 mb-2 shadow-lg" type="password"
+                        placeholder="&#xf023; رمز عبور" style="font-family: Arial, FontAwesome" />
+                    <span id="passwordMassage" class="hidden font-medium text-sm px-6 py-2">
+                        حداقل ۸ کاراکتر باشد
+                    </span>
+
+                    <a href="#" class="capitalize font-medium text-sm mb-5 text-right text-[#7897c5]">بازیابی رمز
+                        عبور</a>
+
+                    <div class="flex justify-between font-medium text-sm m-5">
+                        <span><input type="checkbox" /> مرا به خاطر بسپار</span>
+                    </div>
+
+                    <div class="flex justify-center m-2">
+                        <button id="loginBtn"
+                            class="bg-[#7897c5] px-12 py-4 rounded-2xl text-xl capitalize shadow-2xl border-spacing-1">
+                            ورود
+                        </button>
+                    </div>
+
+                    <div>
+                        <h1 class="text-center pt-6 pb-2 text-[rgba(86,10,10,0.74)]">----یا ادامه با----</h1>
+                        <div class="flex justify-evenly">
+                            <a href="#"><img src="image/R.png" alt="" width="50"></a>
+                            <a href="#"><img src="image/R 22.png" alt="" width="80"></a>
+                            <a href="#"><img src="image/yfl.png" alt="" width="50"></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <a href="index.html" class="fixed bottom-6 right-6 bg-[#7897c5] text-white p-4 rounded-full shadow-xl text-2xl">
+        <i class="fa fa-arrow-right"></i>
+    </a>
+
+    <script src="login.js"></script>
+</body>
+
+</html>

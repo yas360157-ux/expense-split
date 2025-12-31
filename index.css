@@ -1,0 +1,100 @@
+/* بدنه */
+body {
+    font-family: 'Arial', sans-serif;
+    background: #ffd79b;
+    transition: background 0.3s, color 0.3s;
+    color: #4567aa;
+    min-height: 100vh;
+}
+
+/* حالت شب */
+body.dark {
+    background: #4a5568;
+    /* gray-700 */
+    color: #ffffff;
+}
+
+/* کارت اصلی */
+.main-card {
+    background: #7897c5;
+    /* مشابه bg گروه‌ها */
+    backdrop-filter: blur(15px);
+    border-radius: 2rem;
+    padding: 1.5rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: background 0.3s, color 0.3s, transform 0.3s;
+    color: #4567aa;
+}
+
+.main-card:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+}
+
+body.dark .main-card {
+    background: rgba(75, 103, 197, 0.5);
+    color: #ffffff;
+}
+
+/* منوی کشویی */
+#menuBox {
+    background: rgba(174, 171, 159, 0.5);
+    backdrop-filter: blur(10px);
+    border-radius: 1.5rem;
+    padding: 1.25rem;
+}
+
+#menuBox a {
+    transition: color 0.2s;
+    color: #1c479c;
+}
+
+#menuBox a:hover {
+    transform: scale(1.1);
+    color: #050e1e;
+}
+
+body.dark #menuBox {
+    background: rgba(75, 103, 197, 0.3);
+}
+
+body.dark #menuBox a {
+    color: #ffffff;
+}
+
+body.dark #menuBox a:hover {
+    color: #cce7ff;
+}
+
+/* آیکون پروفایل */
+#profileIcon {
+    transition: transform 0.3s, color 0.3s;
+    color: #ffd79b;
+}
+
+#profileIcon:hover {
+    transform: scale(1.25);
+    color: #112244;
+}
+
+body.dark #profileIcon {
+    color: #ffffff;
+}
+
+/* Flicker switch */
+.switch .flicker {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background-color: #fff5b3;
+    position: absolute;
+    top: 0.25rem;
+    left: 0.25rem;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s;
+}
+
+body.dark .switch .flicker {
+    transform: translateX(3rem);
+}

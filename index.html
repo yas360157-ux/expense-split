@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <title>صفحه اصلی - مدیریت دنگ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="index.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+
+<body class="bg-[#ffd79b] dark:bg-gray-700 min-h-screen transition-colors duration-300">
+
+  <!-- سوییچ حالت شب/روشن -->
+  <header class="flex justify-end p-5 pb-50">
+    <div class="switch relative w-24 h-10 rounded-full bg-[#4567aa] cursor-pointer">
+      <div class="flicker absolute w-7 h-7 bg-[#fff5b3] rounded-full top-0.5 left-0.5 shadow-md transition-all"></div>
+    </div>
+  </header>
+
+  <!-- کارت اصلی -->
+  <div
+    class="main-card pt-10 w-full max-w-4xl mx-auto rounded-3xl p-6 mt-20 text-[#4567aa] dark:text-white shadow-xl bg-[#7897c5] dark:bg-gray-800/50 backdrop-blur-xl">
+
+    <!-- هدر -->
+    <div class="flex items-center justify-between mb-6">
+
+      <!-- منوی کشویی کنار -->
+      <div class="relative">
+        <button id="menuBtn"
+          class="text-4xl px-3 py-1 rounded bg-[#ffd79b]/50 dark:bg-gray-700/50 hover:bg-[#fff5b3]/50 transition flex items-center">
+          <i class="fa fa-bars text-[#4567aa] dark:text-white"></i>
+        </button>
+
+        <div id="menuBox"
+          class="hidden absolute right-0 mt-2 flex-col bg-[#ffd79b]/50 dark:bg-gray-800/50 backdrop-blur-lg rounded-2xl p-5 space-y-4 text-lg font-semibold w-60">
+
+          <!-- لینک ثابت ثبت نام -->
+          <a href="register.html" class="hover:text-[#234577] dark:hover:text-[#cce7ff] transition flex items-center">
+            <i class="fa fa-user ml-2"></i> ثبت نام
+          </a>
+
+          <!-- لینک افزودن دسته‌بندی با فرم مخفی -->
+          <a href="#" id="addCategoryMenu"
+            class="hover:text-[#234577] dark:hover:text-[#cce7ff] transition flex items-center">
+            <i class="fa fa-plus ml-2"></i> افزودن دسته‌بندی
+          </a>
+
+          <div id="newCategoryForm" class="hidden flex flex-col mt-2 space-y-2">
+            <input type="text" id="newCategoryInput" placeholder="نام دسته‌بندی"
+              class="p-2 rounded w-full bg-white dark:bg-gray-700 text-gray-900 dark:text-white">
+            <button id="confirmCategoryBtn"
+              class="px-4 py-2 bg-[#ff7f50] text-white rounded hover:bg-[#ff6a33] transition">
+              تأیید
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- آیکون پروفایل -->
+      <div>
+        <i id="profileIcon"
+          class="fa fa-user-circle text-[#ffd79b]/70 dark:text-white text-5xl cursor-pointer hover:text-[#112244] transition"
+          onclick="location.href='profile.html'"></i>
+      </div>
+    </div>
+
+    <!-- عنوان صفحه -->
+    <h1 class="text-3xl font-bold text-center mt-10 text-[#ffd79b]/70 dark:text-white">مدیریت دنگ‌ها</h1>
+    <p class="text-center mt-3 opacity-90 text-[#ffd79b]/70 dark:text-white">به سادگی هزینه‌ها رو بین دوستان تقسیم کن
+    </p>
+
+    <a href="#"><img src="image/friends.png" alt="" width="50"></a>
+
+  </div>
+
+
+  <div>
+
+    
+  </div>
+
+
+  <script src="index.js"></script>
+</body>
+
+</html>

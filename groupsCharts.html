@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <title>گزارش هزینه‌های هفتگی و ماهانه</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+
+<body class="bg-[#ffd79b] min-h-screen">
+
+    <!-- برگشت -->
+    <div class="p-5">
+        <button onclick="history.back()" class="flex items-center gap-2 text-[#4567aa] hover:text-[#234577]">
+            <i class="fa fa-arrow-right"></i> برگشت
+        </button>
+    </div>
+
+    <div class="max-w-5xl mx-auto bg-[#7897c5] rounded-2xl p-6 shadow-lg">
+
+        <h1 class="text-2xl font-bold text-center text-[#ffd79b]/80 mb-6">
+            گزارش هزینه‌های هفتگی و ماهانه
+        </h1>
+
+        <!-- انتخاب گروه -->
+        <div class="mb-6">
+            <label class="block mb-2 font-semibold text-white">انتخاب گروه:</label>
+            <select id="groupSelect" class="p-2 rounded w-full">
+                <option value="">-- انتخاب کنید --</option>
+            </select>
+        </div>
+
+        <!-- فیلتر زمان -->
+        <div class="flex gap-2 mb-6">
+            <button data-filter="all" class="filterBtn bg-blue-600 text-white px-3 py-1 rounded">همه</button>
+            <button data-filter="today" class="filterBtn bg-gray-300 px-3 py-1 rounded">امروز</button>
+            <button data-filter="week" class="filterBtn bg-gray-300 px-3 py-1 rounded">هفته</button>
+            <button data-filter="month" class="filterBtn bg-gray-300 px-3 py-1 rounded">ماه</button>
+        </div>
+
+        <!-- نمودار دایره‌ای -->
+        <div class="bg-white rounded p-4 mb-6 flex justify-center">
+            <div class="w-128 h-128"> <!-- اندازه ثابت -->
+                <canvas id="pieChart"></canvas>
+            </div>
+        </div>
+
+
+
+        <!-- جدول -->
+        <div class="bg-white rounded p-4 mb-6">
+            <h2 class="font-bold mb-3 text-[#234577]">جزئیات هزینه‌ها</h2>
+            <table class="w-full text-sm border">
+                <thead class="bg-gray-200">
+                    <tr>
+                        <th class="p-2 border">دسته‌بندی</th>
+                        <th class="p-2 border">مجموع هزینه (تومان)</th>
+                        <th class="p-2 border">جزئیات</th>
+                    </tr>
+                </thead>
+                <tbody id="detailsTable"></tbody>
+            </table>
+        </div>
+
+        <!-- نمودار ستونی سهم افراد -->
+        <div class="bg-white rounded p-4 mb-6">
+            <h2 class="font-bold mb-3 text-[#234577]">سهم هر نفر</h2>
+            <canvas id="memberChart" height="150"></canvas>
+        </div>
+    </div>
+
+    <!-- مودال جزئیات -->
+    <div id="detailsModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center">
+        <div class="bg-white rounded-xl w-11/12 max-w-lg p-4">
+            <h3 id="modalTitle" class="font-bold mb-2"></h3>
+            <div id="modalContent" class="text-sm space-y-2 max-h-96 overflow-y-auto"></div>
+            <button onclick="closeModal()" class="mt-4 w-full bg-blue-600 text-white py-2 rounded">بستن</button>
+        </div>
+    </div>
+
+
+
+    <script src="groupsCharts.js"></script>
+</body>
+
+</html>
